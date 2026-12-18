@@ -642,31 +642,6 @@ Public GitHub pull request from YashVarshney005:submission/202401100400217 to at
 
 ---
 
-## Marking Scheme Mapping & Honest Limitations
-
-### Q1 Marking Scheme (50 Marks)
-| Component | Marks | Evidence |
-|---|---:|---|
-| Frontend & backend Dockerfiles/builds | 6 | `backend/Dockerfile`, `frontend/Dockerfile`, `mvn -B verify`, `npm run build` |
-| Image tagging & registry push | 4 | `docs/evidence/docker-images-v1.txt`, `docker-push-frontend-v1.txt`, `docker-push-backend-v1.txt` |
-| Namespace, Deployments & Services | 10 | `k8s/00..06`, `docs/evidence/q1-01-k8s-resources.txt` |
-| ConfigMap & Secret | 4 | `k8s/01-configmap.yaml`, `k8s/02-secret.yaml`, `docs/evidence/q1-05-configmap-secret-probes.txt` |
-| MySQL PVC & persistence | 4 | `k8s/03-database-pvc.yaml`, `docs/evidence/q1-04-pvc-persistence.txt` |
-| Ingress/NodePort & connectivity | 4 | `k8s/06-frontend.yaml`, `k8s/07-ingress.yaml`, `docs/screenshots/q1-01-frontend-order.png` |
-| Resource requests/limits & probes | 4 | `k8s/05-backend.yaml`, `k8s/06-frontend.yaml`, `docs/evidence/q1-05-configmap-secret-probes.txt` |
-| Demonstration & evidence | 4 | `docs/evidence/q1-03-api-tests.txt`, `docs/screenshots/q1-01-frontend-order.png` |
-| Documentation & submission | 4 | `README.md`, `docs/SSED-ESE-Set-B-Submission.pdf`, PR `#130` (`q3-01-open-pr-130.png`) |
-
-### Q2 Marking Scheme (50 Marks)
-| Component | Marks | Evidence |
-|---|---:|---|
-| Spring Boot Actuator & metrics | 6 | `application.properties`, `docs/evidence/q2-01-actuator-and-targets.txt` |
-| Prometheus scrape & target UP | 6 | `prometheus/prometheus.yml`, `k8s/09-prometheus.yaml`, `docs/screenshots/q2-01-prometheus-targets.png` |
-| Three PromQL queries & explanation | 8 | `docs/evidence/q2-02-promql-results.txt`, `q2-02`, `q2-03`, `q2-04` |
-| Grafana datasource & dashboard | 15 | `grafana/food-ordering-dashboard.json`, `k8s/10-grafana.yaml`, `docs/screenshots/q2-05-grafana-dashboard.png` |
-| Alert rule & controlled test | 10 | `grafana/alert-rule.yaml`, `docs/evidence/q2-03-alert-firing-test.txt`, `q2-06`, `q2-07` |
-| Documentation & evidence | 5 | `README.md`, `docs/SSED-ESE-Set-B-Submission.pdf` |
-
 ### Honest Limitations
 1. **No `kube-state-metrics`:** Lightweight standalone Prometheus + Grafana manifests (`monitoring` namespace) were used instead of `kube-prometheus-stack` to fit the 16 GB RAM budget; Panel 4 monitors `up{job="food-ordering-spring"}` (scrape reachability) rather than pod readiness metrics.
 2. **No Ingress Controller:** Docker Desktop KinD has no default `IngressClass`, so `frontend` uses `NodePort` (`30080`) + `kubectl port-forward` (`http://localhost:8085`) while `k8s/07-ingress.yaml` remains valid.
