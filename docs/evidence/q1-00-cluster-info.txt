@@ -1,0 +1,17 @@
+﻿=== kubectl config current-context ===
+docker-desktop
+=== kubectl get nodes -o wide ===
+NAME                    STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                             CONTAINER-RUNTIME
+desktop-control-plane   Ready    control-plane   68s   v1.36.1   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.1
+=== kubectl get storageclass ===
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+hostpath             rancher.io/local-path   Delete          WaitForFirstConsumer   false                  45s
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  59s
+=== kubectl get ingressclass ===
+kubectl : No resources found
+At line:10 char:17
++ $clusterOut += (kubectl get ingressclass 2>&1)
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No resources found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

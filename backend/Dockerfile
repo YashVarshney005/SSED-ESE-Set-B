@@ -6,7 +6,8 @@ COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 
 COPY src ./src
-RUN mvn -B package -DskipTests
+RUN mkdir -p /root/.m2 && printf '<settings><mirrors><mirror><id>google-maven-central</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2</url></mirror></mirrors></settings>\n' > /root/.m2/settings.xml \
+    && mvn -B package -Dmaven.test.skip=true
 
 # Stage 2: Slim JRE runtime as non-root user
 FROM eclipse-temurin:17-jre-alpine AS runtime
